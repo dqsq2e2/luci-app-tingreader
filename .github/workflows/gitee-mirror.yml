@@ -6,7 +6,7 @@ on:
   release:
     types: [published, edited]
   workflow_run:
-    workflows: ["Build Ting Reader Backend and LuCI", "Build OpenWrt Ting Reader"]
+    workflows: ["Build Ting Reader Backend and LuCI", "Build OpenWrt Ting Reader", "Daily Maintenance"]
     types: [completed]
   workflow_dispatch:
 
