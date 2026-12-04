@@ -66,8 +66,8 @@ msgstr "下载 / 更新"
 msgid "Download cancelled. The installed program was kept."
 msgstr "下载已取消，已保留原程序。"
 
-msgid "Download failed. Try another accelerator or GitHub direct."
-msgstr "下载失败，请更换加速节点或使用 GitHub 直连。"
+msgid "Download failed. Try another download source."
+msgstr "下载失败，请切换下载源后重试。"
 
 msgid "Download source"
 msgstr "下载源"
@@ -98,6 +98,9 @@ msgstr "错误"
 
 msgid "GitHub direct"
 msgstr "GitHub 直连"
+
+msgid "Gitee direct"
+msgstr "Gitee 直连"
 
 msgid "Info"
 msgstr "信息"

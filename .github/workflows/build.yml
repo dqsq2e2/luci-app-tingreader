@@ -141,7 +141,7 @@ jobs:
           下载 IPK 或 APK 压缩包，解压后安装 luci-app-tingreader 和可选中文语言包。
           两个压缩包均包含架构无关的 LuCI 主包与中文语言包：opkg 系统选择 IPK，apk 系统选择 APK。
           安装后进入「服务 → Ting Reader → 程序管理」下载前后端，再在「配置」中启用服务并保存应用。
-          下载支持 GitHub 直连、自动加速和自定义 HTTPS 加速地址。
+          下载支持 Gitee 直连、GitHub 直连、自动加速和自定义 HTTPS 加速地址。
           后端支持 x86_64 与 ARM64，程序可安装到外置磁盘。
           页面提供项目地址、官网文档和 QQ 群入口，以及主项目与 LuCI 的版本徽标。
           EOF

@@ -65,7 +65,7 @@ msgstr ""
 msgid "Download cancelled. The installed program was kept."
 msgstr ""
 
-msgid "Download failed. Try another accelerator or GitHub direct."
+msgid "Download failed. Try another download source."
 msgstr ""
 
 msgid "Download source"
@@ -96,6 +96,9 @@ msgid "Error"
 msgstr ""
 
 msgid "GitHub direct"
+msgstr ""
+
+msgid "Gitee direct"
 msgstr ""
 
 msgid "Info"

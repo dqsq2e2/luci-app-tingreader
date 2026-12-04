@@ -236,7 +236,7 @@ const methods = {
 			let args = request.args;
 			if (!match(args.version || '', /^(latest|v?[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9]+([.-][A-Za-z0-9]+)*)?)$/) ||
 			    !match(args.directory || '', /^\/[A-Za-z0-9_.\/-]+$/) ||
-			    !match(args.mirror || '', /^(direct|auto|https:\/\/[A-Za-z0-9_.\/:~-]+)$/))
+			    !match(args.mirror || '', /^(direct|gitee|auto|https:\/\/[A-Za-z0-9_.\/:~-]+)$/))
 				return { success: false, code: 2 };
 			let rc = system(sprintf("%s start '%s' '%s' '%s' >/dev/null 2>&1",
 				downloader, args.version, args.directory, args.mirror));

@@ -6,7 +6,8 @@
 
 STATE_DIR=/var/run/tingreader-download
 LOCK=/var/lock/tingreader-download
-RELEASE_URL=https://github.com/dqsq2e2/luci-app-tingreader/releases/download
+BACKEND_RELEASE_PATH=luci-app-tingreader/releases/download
+FRONTEND_RELEASE_PATH=ting-reader/releases/download
 STAGE=''
 CHILD=''
 SWITCHED=0
@@ -41,7 +42,7 @@ valid_directory() {
 
 valid_mirror() {
 	case "$1" in
-		direct|auto) return 0 ;;
+		direct|gitee|auto) return 0 ;;
 		https://*) ;;
 		*) return 1 ;;
 	esac
@@ -110,8 +111,8 @@ cancelled() {
 }
 
 fetch() {
-	local url="$1" output="$2" maximum="$3" phase="$4" offset="$5" span="$6"
-	local proxies proxy target bytes
+	local path="$1" output="$2" maximum="$3" phase="$4" offset="$5" span="$6"
+	local url="https://github.com/dqsq2e2/$path" proxies proxy target bytes
 	if [ "$MIRROR" = auto ]; then
 		proxies="$(uci -q get tingreader.main.github_proxies)"
 		proxies="${proxies:-https://ghproxy.net/ https://gh-proxy.com/ https://ghfast.top/} direct"
@@ -121,7 +122,11 @@ fetch() {
 	for proxy in $proxies; do
 		valid_mirror "$proxy" || continue
 		cancelled
-		if [ "$proxy" = direct ]; then target="$url"; else target="${proxy%/}/$url"; fi
+		case "$proxy" in
+			gitee) target="https://gitee.com/dqsq2e2/$path" ;;
+			direct) target="$url" ;;
+			*) target="${proxy%/}/$url" ;;
+		esac
 		rm -f "$output"
 		curl -fL --proto '=https' --proto-redir '=https' --connect-timeout 15 \
 			--max-time 1800 --speed-time 30 --speed-limit 1024 \
@@ -189,9 +194,9 @@ install() {
 	chmod 700 "$STAGE"
 	status preparing manifest
 	if [ "$VERSION" = latest ]; then
-		fetch "$RELEASE_URL/backend-latest/latest.json" "$STAGE/manifest.json" 65536 manifest 0 2
+		fetch "$BACKEND_RELEASE_PATH/backend-latest/latest.json" "$STAGE/manifest.json" 65536 manifest 0 2
 	else
-		fetch "$RELEASE_URL/backend-v$VERSION/manifest.json" "$STAGE/manifest.json" 65536 manifest 0 2
+		fetch "$BACKEND_RELEASE_PATH/backend-v$VERSION/manifest.json" "$STAGE/manifest.json" 65536 manifest 0 2
 	fi
 	actual="$(jsonfilter -i "$STAGE/manifest.json" -e '@.version')"
 	valid_version "$actual" && [ "$actual" != latest ] || fail invalid_manifest
@@ -212,8 +217,8 @@ install() {
 		number "$bunpack" && number "$funpack" || fail invalid_manifest
 	free_kb="$(df -Pk "$DIRECTORY" | awk 'END { print $4 }')"
 	[ "$free_kb" -gt $(((bsize + fsize + bunpack + funpack) / 1024 + 32768)) ] 2>/dev/null || fail no_space
-	fetch "$RELEASE_URL/backend-v$VERSION/$backend" "$STAGE/backend.tar.gz" "$bsize" backend 2 68
-	fetch "https://github.com/dqsq2e2/ting-reader/releases/download/v$VERSION/$frontend" \
+	fetch "$BACKEND_RELEASE_PATH/backend-v$VERSION/$backend" "$STAGE/backend.tar.gz" "$bsize" backend 2 68
+	fetch "$FRONTEND_RELEASE_PATH/v$VERSION/$frontend" \
 		"$STAGE/frontend.tar.gz" "$fsize" frontend 70 20
 	cancelled
 	PERCENT=90

@@ -302,6 +302,7 @@ function renderDownloadSection(info, defaultDataDir, mounts) {
 	var proxies = {
 		auto: _('Automatic (try accelerators, then GitHub)'),
 		direct: _('GitHub direct'),
+		gitee: _('Gitee direct'),
 		'https://ghproxy.net/': 'https://ghproxy.net/',
 		'https://gh-proxy.com/': 'https://gh-proxy.com/',
 		'https://ghfast.top/': 'https://ghfast.top/'
@@ -320,7 +321,7 @@ function renderDownloadSection(info, defaultDataDir, mounts) {
 	});
 	var details = E('small', { 'style': 'display:block;margin-top:4px' });
 	var errors = {
-		download_failed: _('Download failed. Try another accelerator or GitHub direct.'),
+		download_failed: _('Download failed. Try another download source.'),
 		checksum_failed: _('Checksum verification failed. The installed program was kept.'),
 		invalid_manifest: _('Invalid Release manifest. Please check the requested version.'),
 		invalid_archive: _('Invalid program archive. The installed program was kept.'),
@@ -353,7 +354,7 @@ function renderDownloadSection(info, defaultDataDir, mounts) {
 			var proxy = String(mirror.getValue() || '');
 			if (!/^(latest|v?\d+\.\d+\.\d+(-[A-Za-z0-9]+([.-][A-Za-z0-9]+)*)?)$/.test(requested) ||
 			    !/^\/[A-Za-z0-9_./-]+$/.test(path) || /(^|\/)\.\.?($|\/)|\/\//.test(path) ||
-			    !/^(auto|direct|https:\/\/[A-Za-z0-9_./:~-]+)$/.test(proxy)) {
+			    !/^(auto|direct|gitee|https:\/\/[A-Za-z0-9_./:~-]+)$/.test(proxy)) {
 				notifyError(_('Enter a valid version, absolute program path and HTTPS accelerator URL.'));
 				return;
 			}
