@@ -259,11 +259,15 @@ install() {
 	uci -q set "tingreader.main.program_dir=$DIRECTORY" &&
 		uci -q set "tingreader.main.github_proxy=$MIRROR" &&
 		uci -q commit tingreader || fail install_failed
-	if [ "$WAS_RUNNING" -eq 1 ]; then
-		/etc/init.d/tingreader start >/dev/null 2>&1 || fail start_failed
-		sleep 3
-		/etc/init.d/tingreader running >/dev/null 2>&1 || fail start_failed
-	fi
+	# Saving an enabled instance before its first download leaves no process.
+	# Follow the committed setting here. WAS_RUNNING is only for rollback.
+	case "$(uci -q get tingreader.main.enabled)" in
+		1|on|true|yes|enabled)
+			/etc/init.d/tingreader start >/dev/null 2>&1 || fail start_failed
+			sleep 5
+			/etc/init.d/tingreader running >/dev/null 2>&1 || fail start_failed
+			;;
+	esac
 	SWITCHED=0
 	# Keep one previous installation; remove only directories created by this installer.
 	for previous in "$DIRECTORY"/.release-*; do
