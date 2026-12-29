@@ -62,8 +62,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { sdk: 24.10.8, format: ipk }
-          - { sdk: 25.12.5, format: apk }
+          - { sdk: openwrt-24.10, format: ipk }
+          - { sdk: openwrt-25.12, format: apk }
     steps:
       - uses: actions/checkout@v4
         with:
